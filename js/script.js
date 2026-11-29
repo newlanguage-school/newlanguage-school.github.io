@@ -1,5 +1,11 @@
 const t = {
   en: {
+    navHome:"Home",
+    navServices:"Services",
+    navHistory:"History",
+    navGallery:"Gallery",
+    navLocation:"Location",
+    navContact:"Contact",
     title:"New Language School",
     subtitle:"Learn Thai, English & Chinese in Koh Samui",
     storyTitle:"Our History",
@@ -23,6 +29,12 @@ const t = {
     footer:"© 2026 New Language School"
   },
   th: {
+    navHome:"หน้าแรก",
+    navServices:"บริการ",
+    navHistory:"ประวัติ",
+    navGallery:"แกลเลอรี",
+    navLocation:"ที่ตั้ง",
+    navContact:"ติดต่อ",
     title:"โรงเรียนสอนภาษา นิวแลงเกวจ",
     subtitle:"เรียนภาษาไทย ภาษาอังกฤษ และภาษาจีน ที่เกาะสมุย",
     storyTitle:"ประวัติของโรงเรียน",
@@ -46,6 +58,12 @@ const t = {
     footer:"© 2026 New Language School"
   },
   ru: {
+    navHome:"Главная",
+    navServices:"Услуги",
+    navHistory:"История",
+    navGallery:"Галерея",
+    navLocation:"Адрес",
+    navContact:"Контакты",
     title:"New Language School",
     subtitle:"Изучайте тайский, английский и китайский языки на Самуи",
     storyTitle:"Наша история",
@@ -69,6 +87,12 @@ const t = {
     footer:"© 2026 New Language School"
   },
   fr: {
+    navHome:"Accueil",
+    navServices:"Services",
+    navHistory:"Histoire",
+    navGallery:"Galerie",
+    navLocation:"Adresse",
+    navContact:"Contact",
     title:"New Language School",
     subtitle:"Apprenez le Thaï, l’Anglais et le Chinois à Koh Samui",
     storyTitle:"Notre Histoire",
@@ -90,6 +114,35 @@ const t = {
     locationDesc:"Venez nous rendre visite à Koh Samui",
     contactTitle:"Contactez-nous",
     footer:"© 2026 New Language School"
+  },
+  zh: {
+    navHome:"首页",
+    navServices:"课程与服务",
+    navHistory:"学校历史",
+    navGallery:"照片集",
+    navLocation:"学校地址",
+    navContact:"联系我们",
+    title:"New Language School",
+    subtitle:"在苏梅岛学习泰语、英语和汉语",
+    storyTitle:"学校历史",
+    storyDesc:"学校于 2013 年由 Suthanya Hongkham 和 Wipawan Hongkham 创立。自成立以来，学校一直致力于提供优质的语言教育，帮助学生取得成功，并为当地社区作出积极贡献。",
+    storyText1:"我们教授泰语及其他语言的实用沟通技巧。",
+    storyText2:"我们帮助学生在真实的生活场景中自信地开口交流、阅读和写作。",
+    storyText3:"我们帮助学生建立自信，让他们能自然地开口，在日常生活中顺畅交流。",
+    servicesTitle:"课程与服务",
+    servicesDesc:"提供适合各个水平的灵活课程。",
+    s1:"泰语课程", s1d:"适用于日常生活、工作和旅行",
+    s2:"英语课程", s2d:"口语交流与考试准备",
+    s3:"汉语课程", s3d:"适用于日常生活和商务场合的实用普通话",
+    s4:"一对一课程", s4d:"教师一对一授课",
+    s5:"小组课程", s5d:"小班互动教学",
+    s6:"教育签证", s6d:"提供为期一年的教育签证（ED）申请协助",
+    galleryTitle:"照片集",
+    galleryDesc:"我们的学校和学生。",
+    locationTitle:"学校地址",
+    locationDesc:"欢迎到苏梅岛参观我们的学校",
+    contactTitle:"联系我们",
+    footer:"© 2026 New Language School"
   }
 };
 
@@ -98,14 +151,18 @@ let langInitialized = false;
 function setLang(l){
   const elements = document.querySelectorAll("[data-i18n]");
   const menuItems = document.querySelectorAll("#langMenu div");
-  const langLabel = document.getElementById("langLabel");
+  const langButton = document.getElementById("langButton");
+  const langFlag = document.getElementById("langFlag");
   const cards = document.querySelectorAll("[data-i18n-card]");
+  document.documentElement.lang = l === "zh" ? "zh-Hans" : l;
 
   // ✅ Active state in dropdown
-  menuItems.forEach(item => item.classList.remove("active"));
   menuItems.forEach(item => {
-    if(item.dataset.lang === l){
-      item.classList.add("active");
+    const isSelected = item.dataset.lang === l;
+    item.classList.toggle("active", isSelected);
+    if (isSelected) {
+      langFlag.src = item.querySelector(".flag").src;
+      langButton.setAttribute("aria-label", "Change language: " + item.textContent.trim());
     }
   });
 
@@ -116,7 +173,6 @@ function setLang(l){
       if (t[l][key]) el.textContent = t[l][key];
     });
 
-    langLabel.textContent = l.toUpperCase();
     langInitialized = true;
     return;
   }
@@ -140,10 +196,8 @@ setTimeout(() => {
     }
   });
 
-  fadeText(langLabel, l.toUpperCase());
-
   // ✅ Close dropdown
-  document.getElementById("langMenu").style.display = "none";
+  setLanguageMenuOpen(false);
 }
 
 function fadeText(element, newText, duration = 300) {
@@ -155,10 +209,48 @@ function fadeText(element, newText, duration = 300) {
   }, duration);
 }
 
-function toggleLang(){
-  const m=document.getElementById("langMenu");
-  m.style.display=m.style.display==="block"?"none":"block";
+function setLanguageMenuOpen(isOpen) {
+  const menu = document.getElementById("langMenu");
+  menu.style.display = isOpen ? "block" : "none";
+  document.getElementById("langButton").setAttribute("aria-expanded", String(isOpen));
 }
+
+function toggleLang(){
+  const isOpening = document.getElementById("langButton").getAttribute("aria-expanded") !== "true";
+  if (isOpening) setNavigationOpen(false);
+  setLanguageMenuOpen(isOpening);
+}
+
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+const topNav = menuButton.closest(".top-nav");
+const mobileNavigation = window.matchMedia("(max-width: 768px)");
+
+function setNavigationOpen(isOpen) {
+  topNav.classList.toggle("menu-open", isOpen);
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+}
+
+menuButton.addEventListener("click", () => {
+  const isOpening = menuButton.getAttribute("aria-expanded") !== "true";
+  if (isOpening) setLanguageMenuOpen(false);
+  setNavigationOpen(isOpening);
+});
+
+navLinks.addEventListener("click", event => {
+  if (mobileNavigation.matches && event.target.closest("a")) {
+    setNavigationOpen(false);
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+    setNavigationOpen(false);
+    menuButton.focus();
+  }
+});
+
+mobileNavigation.addEventListener("change", () => setNavigationOpen(false));
 
 function openWhatsApp(){
   window.open("https://wa.me/+66801731567","_blank");
