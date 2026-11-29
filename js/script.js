@@ -165,30 +165,35 @@ function openWhatsApp(){
 }
 
 const bg = document.querySelector('.bg-layer');
-const themeButtons = document.querySelectorAll('.theme-switch .theme-btn');
+const themeButton = document.querySelector('.theme-switch .theme-btn');
+const themeIcon = themeButton.querySelector('span');
+let themeTimer;
 
-// Apply theme based on system or saved preference
-function applyTheme(theme) {
-  if (bg) bg.classList.add('fade-out');
+function applyTheme(theme, animate = false) {
+  const isDark = theme === 'dark';
+  themeButton.setAttribute('aria-pressed', String(isDark));
+  themeIcon.textContent = isDark ? '🌙' : '☀️';
 
-  setTimeout(() => {
+  function updatePageTheme() {
     document.documentElement.setAttribute('data-theme', theme);
     if (bg) bg.classList.remove('fade-out');
-  }, 250);
+  }
 
-  themeButtons.forEach(btn => btn.classList.remove('active'));
-  themeButtons.forEach(btn => {
-    if (btn.dataset.theme === theme) btn.classList.add('active');
-  });
-
-  localStorage.setItem('theme', theme);
+  clearTimeout(themeTimer);
+  if (animate) {
+    if (bg) bg.classList.add('fade-out');
+    themeTimer = setTimeout(updatePageTheme, 250);
+    localStorage.setItem('theme', theme);
+  } else {
+    updatePageTheme();
+  }
 }
 
-themeButtons.forEach(btn => {
-  btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+themeButton.addEventListener('click', () => {
+  const isDark = themeButton.getAttribute('aria-pressed') === 'true';
+  applyTheme(isDark ? 'light' : 'dark', true);
 });
 
-const savedTheme = localStorage.getItem('theme') || 'light';
-applyTheme(savedTheme);
+applyTheme(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
 
 setLang("en");

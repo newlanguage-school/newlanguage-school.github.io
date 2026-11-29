@@ -196,10 +196,9 @@ header p {
   padding: 0;
 }
 
-/* 🎨 Static Theme Switch */
+/* Theme switch */
 .theme-switch {
   display: inline-flex;
-  gap: 4px;
   padding: 3px 4px;
   border-radius: 999px;
   background: var(--switch-bg);
@@ -208,32 +207,24 @@ header p {
   transition: all 0.25s ease;
 }
 
-/* Use text color variable for both modes */
 .theme-switch .theme-btn {
   padding: 3px 6px;
   border: none;
   border-radius: 999px;
-  background: transparent;
-  color: var(--switch-text); /* adaptive text color */
   font-size: 10px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
-}
-
-.theme-switch .theme-btn:hover {
-  background: rgba(14, 165, 233, 0.15);
-  color: #0ea5e9; /* accent color on hover */
-}
-
-.theme-switch .theme-btn.active {
   background: linear-gradient(
     135deg,
     rgba(14, 165, 233, 0.25),
     rgba(14, 165, 233, 0.1)
   );
-  color: #0ea5e9;
   backdrop-filter: blur(4px);
+}
+
+.theme-switch .theme-btn:hover {
+  background: rgba(14, 165, 233, 0.3);
 }
 
 /* Dark mode tweaks */
