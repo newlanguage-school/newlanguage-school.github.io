@@ -20,24 +20,6 @@
 
 <body>
 
-<div class="lang-menu" id="langMenu">
-  <div data-lang="en" onclick="setLang('en')">
-    <img src="img/flags/gb.svg" class="flag"> English
-  </div>
-  <div data-lang="th" onclick="setLang('th')">
-    <img src="img/flags/th.svg" class="flag"> ไทย
-  </div>
-  <div data-lang="ru" onclick="setLang('ru')">
-    <img src="img/flags/ru.svg" class="flag"> Русский
-  </div>
-  <div data-lang="fr" onclick="setLang('fr')">
-    <img src="img/flags/fr.svg" class="flag"> Français
-  </div>
-  <div lang="zh-Hans" data-lang="zh" onclick="setLang('zh')">
-    <img src="img/flags/ch.svg" class="flag" alt=""> 简体中文
-  </div>
-</div>
-
 <!-- 🧭 STICKY NAV BAR -->
 <nav class="top-nav">
 
@@ -50,10 +32,19 @@
   </div>
 
   <div class="nav-right">
-    <button id="langButton" class="lang-btn" onclick="toggleLang()" type="button"
-            aria-label="Change language: English" aria-controls="langMenu" aria-expanded="false">
-      <img id="langFlag" src="img/flags/gb.svg" class="flag" alt="">
-    </button>
+    <div class="language-picker">
+      <button id="langButton" class="lang-btn" type="button"
+              aria-label="Change language: English" aria-controls="langMenu" aria-expanded="false">
+        <span id="langLabel" aria-hidden="true">EN</span>
+      </button>
+      <div class="lang-menu" id="langMenu" hidden>
+        <button type="button" lang="en" data-lang="en" data-label="EN" onclick="setLang('en')">English</button>
+        <button type="button" lang="th" data-lang="th" data-label="TH" onclick="setLang('th')">ไทย</button>
+        <button type="button" lang="ru" data-lang="ru" data-label="RU" onclick="setLang('ru')">Русский</button>
+        <button type="button" lang="fr" data-lang="fr" data-label="FR" onclick="setLang('fr')">Français</button>
+        <button type="button" lang="zh-Hans" data-lang="zh" data-label="中文" onclick="setLang('zh')">简体中文</button>
+      </div>
+    </div>
     <button id="menuButton" class="menu-btn" type="button"
             aria-label="Navigation menu" aria-controls="navLinks" aria-expanded="false">
       <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -92,9 +83,7 @@
 
     <div class="service" data-i18n-card>
      <h3 class="service-title" data-i18n-group>
-      <div class="svg-wrapper">
-     <img src="img/flags/th.svg" class="flag-inline">
-   </div>
+        <span class="svg-wrapper language-badge" lang="th" aria-hidden="true">ไทย</span>
      <span data-i18n="s1"></span>
     </h3>
       <p data-i18n="s1d"></p>
@@ -102,9 +91,7 @@
 
     <div class="service" data-i18n-card>
       <h3 class="service-title" data-i18n-group>
-        <div class="svg-wrapper">
-        <img src="img/flags/gb.svg" class="flag-inline">
-        </div>
+        <span class="svg-wrapper language-badge" lang="en" aria-hidden="true">EN</span>
         <span data-i18n="s2"></span>
       </h3>
       <p data-i18n="s2d"></p>
@@ -112,9 +99,7 @@
 
     <div class="service" data-i18n-card>
       <h3 class="service-title" data-i18n-group>
-        <div class="svg-wrapper">
-        <img src="img/flags/ch.svg" class="flag-inline">
-        </div>
+        <span class="svg-wrapper language-badge" lang="zh-Hans" aria-hidden="true">中文</span>
         <span data-i18n="s3"></span>
       </h3>
       <p data-i18n="s3d"></p>
@@ -123,7 +108,7 @@
     <div class="service" data-i18n-card>
      <h3 class="service-title" data-i18n-group>
       <div class="svg-wrapper">
-        <img src="img/private_class.svg" class="svg-inline">
+        <img src="img/private_class.svg?v=6" class="svg-inline" alt="">
         </div>
         <span data-i18n="s4"></span>
         </h3>
@@ -133,7 +118,7 @@
     <div class="service" data-i18n-card>
       <h3 class="service-title" data-i18n-group>
         <div class="svg-wrapper">
-        <img src="img/group_class.svg" class="svg-inline">
+        <img src="img/group_class.svg?v=4" class="svg-inline" alt="">
         </div>
         <span data-i18n="s5"></span>
         </h3>
@@ -143,7 +128,7 @@
      <div class="service" data-i18n-card>
       <h3 class="service-title" data-i18n-group>
         <div class="svg-wrapper">
-        <img src="img/visa.svg" class="svg-inline">
+        <img src="img/visa.svg?v=3" class="svg-inline" alt="">
         </div>
         <span data-i18n="s6"></span>
         </h3>
@@ -153,31 +138,31 @@
 
 </section>
 
-<section id="history">
-<h2 data-i18n="storyTitle">Our History</h2>
-<p class="section-desc" data-i18n="storyDesc">
-  Founded in 2013, the school was brought to life through the vision of Suthanya Hongkham and Wipawan Hongkham. Since its inception, the institution has been committed to providing exceptional language education, empowering students to succeed, and contributing positively to the local community.
-</p>
-<div class="history-card" data-i18n="storyText1">
-  We teach practical communication skills in Thai and other languages.
-</div>
-<div class="history-card" data-i18n="storyText2">
-  We help students speak, read and write confidently in real-life situations.
-</div>
-<div class="history-card" data-i18n="storyText3">
-  Our goal is to build students’ confidence so they can speak naturally and succeed in everyday conversations.
-</div>
-<!-- SCHOOL IMAGE (temporarily hidden)
-<div class="school-image">
-  <img 
-    src="img/nls_school.png" 
-    alt="New Language School building in Koh Samui"
-    loading="lazy"
-    width="1024"
-    height="1024"
-  >
-</div>
--->
+<section id="history" class="history-layout">
+  <div>
+    <h2 data-i18n="storyTitle">Our History</h2>
+    <p class="section-desc" data-i18n="storyDesc">
+      Founded in 2013, the school was brought to life through the vision of Suthanya Hongkham and Wipawan Hongkham. Since its inception, the institution has been committed to providing exceptional language education, empowering students to succeed, and contributing positively to the local community.
+    </p>
+    <div class="history-card" data-i18n="storyText1">
+      We teach practical communication skills in Thai and other languages.
+    </div>
+    <div class="history-card" data-i18n="storyText2">
+      We help students speak, read and write confidently in real-life situations.
+    </div>
+    <div class="history-card" data-i18n="storyText3">
+      Our goal is to build students’ confidence so they can speak naturally and succeed in everyday conversations.
+    </div>
+  </div>
+  <div class="school-image-frame">
+    <div class="school-image-ornaments">
+      <span class="school-image-ornament" aria-hidden="true"><span></span></span>
+      <div class="school-image-holder">
+        <img class="school-image" src="img/school-exterior.jpg" alt="Entrance to New Language School in Koh Samui" loading="lazy" width="1114" height="1412">
+      </div>
+      <span class="school-image-ornament" aria-hidden="true"><span></span></span>
+    </div>
+  </div>
 </section>
 
 <section id="gallery">
@@ -186,10 +171,10 @@
   Our school & students.
 </p>
   <div class="gallery">
-    <img src="img/jessy.jpg">
-    <img src="img/wipa.jpg">
-    <img src="img/kek.jpg">
-    <img src="img/nok.jpg">
+    <img src="img/jessy.jpg" loading="lazy" alt="Education visa consultation">
+    <img src="img/wipa.jpg" loading="lazy" alt="Teacher leading a Thai lesson">
+    <img src="img/kek.jpg" loading="lazy" alt="Students attending a language class">
+    <img src="img/nok.jpg" loading="lazy" alt="Teacher leading an English lesson">
   </div>
 </section>
 
@@ -201,9 +186,11 @@
 
 <div class="map-container">
   <div class="map-frame">
-    <iframe 
+    <iframe
       src="https://www.google.com/maps?q=New+Language+School+Koh+Samui&output=embed"
-      loading="lazy">
+      title="Map showing New Language School in Koh Samui"
+      loading="lazy"
+      onload="this.dataset.loaded = 'true'; this.parentElement.classList.remove('media-loading')">
     </iframe>
   </div>
 </div>
@@ -213,7 +200,7 @@
   <h2 data-i18n="contactTitle">Contact Us</h2>
   <div class="contact-card">
     <div class="contact-item">
-      <img src="img/location.svg" class="icon" alt="Location">
+      <img src="img/location.svg?v=3" class="icon contact-symbol" alt="Location">
       <a href="https://maps.google.com/?q=New+Language+School+Koh+Samui"
          target="_blank"
          class="contact-address">
@@ -222,19 +209,19 @@
     </div>
 
     <div class="contact-item">
-      <img src="img/email.svg" class="icon" alt="Location">
+      <img src="img/email.svg?v=2" class="icon contact-symbol contact-symbol-blue" alt="">
       <a href="mailto:nlskosamui@gmail.com">
         nlskosamui@gmail.com
       </a>
     </div>
 
     <div class="contact-item">
-      <img src="img/phone.svg" class="icon" alt="Location">
+      <img src="img/phone.svg?v=3" class="icon contact-symbol contact-symbol-blue" alt="">
       <a href="tel:+66801731567">+66 80 173 1567</a>
     </div>
 
     <div class="contact-item">
-      <img src="img/smartphone.svg" class="icon" alt="Location">
+      <img src="img/smartphone.svg?v=2" class="icon contact-symbol contact-symbol-blue" alt="">
       <a href="tel:+6677426981">+66 77 426 981</a>
     </div>
 
@@ -249,7 +236,7 @@
 </section>
 
 <div class="whatsapp-float" onclick="openWhatsApp()">
-  <img src="img/chat.svg" class="whatsapp-icon" alt="Chat">
+  <img src="img/chat.svg?v=4" class="whatsapp-icon" alt="Chat">
 </div>
 
 <footer data-i18n="footer">

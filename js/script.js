@@ -150,9 +150,9 @@ let langInitialized = false;
 
 function setLang(l){
   const elements = document.querySelectorAll("[data-i18n]");
-  const menuItems = document.querySelectorAll("#langMenu div");
+  const menuItems = document.querySelectorAll("#langMenu [data-lang]");
   const langButton = document.getElementById("langButton");
-  const langFlag = document.getElementById("langFlag");
+  const langLabel = document.getElementById("langLabel");
   const cards = document.querySelectorAll("[data-i18n-card]");
   document.documentElement.lang = l === "zh" ? "zh-Hans" : l;
 
@@ -161,7 +161,7 @@ function setLang(l){
     const isSelected = item.dataset.lang === l;
     item.classList.toggle("active", isSelected);
     if (isSelected) {
-      langFlag.src = item.querySelector(".flag").src;
+      langLabel.textContent = item.dataset.label;
       langButton.setAttribute("aria-label", "Change language: " + item.textContent.trim());
     }
   });
@@ -196,8 +196,8 @@ setTimeout(() => {
     }
   });
 
-  // ✅ Close dropdown
   setLanguageMenuOpen(false);
+  langButton.focus();
 }
 
 function fadeText(element, newText, duration = 300) {
@@ -209,17 +209,27 @@ function fadeText(element, newText, duration = 300) {
   }, duration);
 }
 
+const languageButton = document.getElementById("langButton");
+const languageMenu = document.getElementById("langMenu");
+const languagePicker = languageButton.closest(".language-picker");
+
 function setLanguageMenuOpen(isOpen) {
-  const menu = document.getElementById("langMenu");
-  menu.style.display = isOpen ? "block" : "none";
-  document.getElementById("langButton").setAttribute("aria-expanded", String(isOpen));
+  languageMenu.hidden = !isOpen;
+  languageButton.setAttribute("aria-expanded", String(isOpen));
 }
 
-function toggleLang(){
-  const isOpening = document.getElementById("langButton").getAttribute("aria-expanded") !== "true";
+languageButton.addEventListener("click", () => {
+  const isOpening = languageMenu.hidden;
   if (isOpening) setNavigationOpen(false);
   setLanguageMenuOpen(isOpening);
-}
+  if (isOpening) languageMenu.querySelector(".active")?.focus();
+});
+
+document.addEventListener("click", event => {
+  if (!languageMenu.hidden && !languagePicker.contains(event.target)) {
+    setLanguageMenuOpen(false);
+  }
+});
 
 const menuButton = document.getElementById("menuButton");
 const navLinks = document.getElementById("navLinks");
@@ -244,7 +254,11 @@ navLinks.addEventListener("click", event => {
 });
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+  if (event.key !== "Escape") return;
+  if (!languageMenu.hidden) {
+    setLanguageMenuOpen(false);
+    languageButton.focus();
+  } else if (menuButton.getAttribute("aria-expanded") === "true") {
     setNavigationOpen(false);
     menuButton.focus();
   }
@@ -289,3 +303,17 @@ themeButton.addEventListener('click', () => {
 applyTheme(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
 
 setLang("en");
+
+document.querySelectorAll(".logo, .school-image, .gallery img").forEach(image => {
+  if (image.complete) return;
+  image.classList.add("media-loading");
+  const stopShimmer = () => image.classList.remove("media-loading");
+  image.addEventListener("load", stopShimmer, { once: true });
+  image.addEventListener("error", stopShimmer, { once: true });
+});
+
+const mapFrame = document.querySelector(".map-frame");
+const mapEmbed = mapFrame.querySelector("iframe");
+if (!mapEmbed.dataset.loaded) {
+  mapFrame.classList.add("media-loading");
+}

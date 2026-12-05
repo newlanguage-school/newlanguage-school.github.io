@@ -248,25 +248,10 @@ header p {
   z-index: 100;
 }
 
-/* Flag icons */
-.flag {
-  width: 28px;
-  height: 18px;
-  margin-right: 8px;
-  vertical-align: middle;
-  border-radius: 3px;
-  object-fit: cover;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-  border: 1px solid rgba(0,0,0,0.06);
-}
-
-.lang-btn .flag {
-  display: block;
-  margin-right: 0;
-}
-
 /* Language button */
 .lang-btn {
+  color: var(--text-color);
+  font: 700 12px/1 Poppins, sans-serif;
   padding: 0;
   cursor: pointer;
 }
@@ -303,13 +288,16 @@ header p {
 }
 
 /* ----------🇬🇧🇹🇭 LANGUAGE MENU ---------- */
+.language-picker {
+  position: relative;
+}
+
 .lang-menu {
   font-family: inherit;
   font-size: 14px;
-  position: fixed;
-  top: 55px;
-  right: 16px;
-  z-index: 2000;
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
 
   background: rgba(255,255,255,0.95); /* light mode default */
   color: #0f172a;
@@ -318,7 +306,6 @@ header p {
   box-shadow: 0 10px 25px rgba(0,0,0,0.15);
   overflow: hidden;
 
-  display: none;
   min-width: 180px;
 
   border: 1px solid rgba(0,0,0,0.08);
@@ -328,14 +315,22 @@ header p {
 }
 
 /* Items */
-.lang-menu div {
+.lang-menu button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
   padding: 12px 16px;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
 /* Hover */
-.lang-menu div:hover {
+.lang-menu button:hover {
   background: rgba(14,165,233,0.12);
 }
 
@@ -343,7 +338,7 @@ header p {
 .lang-menu .active {
   background: rgba(14,165,233,0.18);
   color: #0369a1;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* 🌙 DARK MODE */
@@ -356,7 +351,7 @@ header p {
 }
 
 /* Dark hover */
-[data-theme="dark"] .lang-menu div:hover {
+[data-theme="dark"] .lang-menu button:hover {
   background: rgba(14,165,233,0.2);
 }
 
@@ -410,35 +405,126 @@ section h2 {
 }
 
 /* ---------- HISTORY ---------- */
+.history-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+  gap: 24px;
+  align-items: start;
+  padding-block: 32px;
+}
+
+.history-layout .section-desc {
+  margin-bottom: 24px;
+}
+
 .history-card {
   background: var(--card-bg);
   border-radius: 20px;
-  padding: 30px;
+  padding: 16px 20px;
   border: 1px solid var(--card-border);
   box-shadow: var(--card-shadow);
-  margin-bottom: 20px;
 }
 
-.history-card:last-child {
-  margin-bottom: 0;
+.history-card + .history-card {
+  margin-top: 12px;
 }
 
-/* ---------- SCHOOL IMAGE ---------- */
+.school-image-ornaments {
+  display: grid;
+  grid-template-rows: 24px auto 24px;
+  align-content: center;
+  gap: 9px;
+}
+
+.school-image-ornament {
+  --ornament-gold: linear-gradient(180deg, #e9ad30, #c68a15 55%, #a56b10);
+  display: grid;
+  grid-template-columns: 86px 32px 86px;
+  justify-content: center;
+  align-items: center;
+  scale: 0.9;
+}
+
+[data-theme="dark"] .school-image-ornament {
+  --ornament-gold: linear-gradient(180deg, #fff7b2, #ffd32f 55%, #ffae16);
+}
+
+.school-image-ornament::before,
+.school-image-ornament::after {
+  content: "";
+  height: 24px;
+  background: var(--ornament-gold);
+  /* Tapered flame scrolls with an open curl and a separate lower stroke. */
+  clip-path: path("M 0 13 C 15 13 24 9 33 5 C 42 1 53 2 59 8 C 64 13 61 19 55 20 C 49 21 45 17 47 13 C 49 9 55 10 55 14 C 53 12 50 12 50 15 C 50 18 55 19 58 16 C 62 11 54 5 46 5 C 36 5 28 11 17 13 C 35 12 41 6 48 8 C 38 8 33 17 25 18 C 43 18 43 23 55 23 C 66 23 67 11 76 8 C 80 7 83 8 86 11 C 75 8 72 20 62 23 C 53 26 43 22 35 21 C 28 19 22 19 15 20 C 22 17 25 15 29 14 C 20 16 10 16 0 13 Z");
+}
+
+.school-image-ornament::after {
+  transform: scaleX(-1);
+}
+
+.school-image-ornament > span {
+  height: 22px;
+  background: var(--ornament-gold);
+  /* An upright lotus bud, paired petals, and a curved base. */
+  clip-path: path("M 16 0 C 16 3 11 6 11 10 C 11 13 14 15 16 17 C 18 15 21 13 21 10 C 21 6 16 3 16 0 Z M 5 4 C 7 7 10 7 10 11 C 10 14 12 16 15 18 C 8 17 4 12 5 4 Z M 27 4 C 25 7 22 7 22 11 C 22 14 20 16 17 18 C 24 17 28 12 27 4 Z M 0 10 C 4 13 5 14 8 16 C 10 18 13 19 16 20 C 19 19 22 18 24 16 C 27 14 28 13 32 10 C 30 17 24 21 16 22 C 8 21 2 17 0 10 Z");
+}
+
+.school-image-ornament:last-child {
+  transform: scaleY(-1);
+}
+
 .school-image {
-  max-width: 520px;
-  margin: 1.5rem auto 0;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  display: block;
+  box-sizing: border-box;
+  width: min(100%, 312px);
+  height: auto;
+  margin: auto;
+  border-radius: 24px;
+  border: 2px solid #d5deea;
+  border-top-color: #bbc9dc;
+  border-bottom-color: #f1f6fc;
+  box-shadow: 0 -1px 2px rgba(30, 52, 82, 0.14), 0 1px 1px rgba(255, 255, 255, 0.75);
 }
 
-.school-image img {
-  width: 100%;
-  height: auto;
-  display: block;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center;
+[data-theme="dark"] .school-image {
+  border-color: rgba(0, 0, 0, 0.32);
+  border-top-color: rgba(0, 0, 0, 0.48);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(255, 255, 255, 0.08);
+  filter: brightness(0.92) saturate(0.88);
+  mask-image: radial-gradient(ellipse 78% 68% at 50% 42%,
+    #000 46%, rgba(0, 0, 0, 0.93) 68%, rgba(0, 0, 0, 0.72) 86%, rgba(0, 0, 0, 0.52) 100%);
+}
+
+@media (min-width: 701px) {
+  .school-image-frame {
+    position: relative;
+    align-self: stretch;
+  }
+
+  .school-image-ornaments {
+    position: absolute;
+    inset: 0;
+    grid-template-rows: 24px minmax(0, 1fr) 24px;
+  }
+
+  .school-image-holder {
+    position: relative;
+  }
+
+  .school-image {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    max-width: min(100%, 312px);
+    max-height: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .history-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------- SERVICES ---------- */
@@ -449,7 +535,7 @@ section h2 {
   min-height: 24px;
 }
 
-/* Animate BOTH flag + text together */
+/* Animate the service icon and title together. */
 .fade-out-group {
   opacity: 0;
   transform: translateY(12px) scale(0.98);
@@ -477,7 +563,54 @@ section h2 {
   box-shadow: var(--icon-shadow);
 }
 
-.flag-inline,
+.language-badge {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  color: var(--badge-text);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.language-badge[lang="th"] {
+  --badge-text: #744600;
+  --badge-bg: #fff3cf;
+  --badge-border: #e5c374;
+}
+
+.language-badge[lang="en"] {
+  --badge-text: #214f92;
+  --badge-bg: #e8f0ff;
+  --badge-border: #b6cdef;
+}
+
+.language-badge[lang="zh-Hans"] {
+  --badge-text: #992b3b;
+  --badge-bg: #fce9ec;
+  --badge-border: #efb9c0;
+}
+
+[data-theme="dark"] .language-badge[lang="th"] {
+  --badge-text: #ffdb77;
+  --badge-bg: #3d3019;
+  --badge-border: #98742e;
+}
+
+[data-theme="dark"] .language-badge[lang="en"] {
+  --badge-text: #b5d3ff;
+  --badge-bg: #20344f;
+  --badge-border: #426c9f;
+}
+
+[data-theme="dark"] .language-badge[lang="zh-Hans"] {
+  --badge-text: #ffc2c9;
+  --badge-bg: #47282f;
+  --badge-border: #a5515d;
+}
+
 .svg-inline {
   max-width: 80%;
   max-height: 80%;
@@ -611,6 +744,50 @@ section h2 {
   display: block;
 }
 
+/* ---------- MEDIA LOADING ---------- */
+.media-loading,
+.gallery .media-loading {
+  --shimmer-base: #e4ebf6;
+  --shimmer-glow: #f7faff;
+  --shimmer-tint: #dbe8f7;
+  color: transparent;
+  background: linear-gradient(
+    110deg,
+    var(--shimmer-base) 28%,
+    var(--shimmer-glow) 44%,
+    var(--shimmer-tint) 53%,
+    var(--shimmer-base) 70%
+  ) 100% 0 / 250% 100%;
+  animation: media-shimmer 1.8s ease-in-out infinite;
+}
+
+[data-theme="dark"] .media-loading {
+  --shimmer-base: #252b34;
+  --shimmer-glow: #3d4757;
+  --shimmer-tint: #303846;
+}
+
+[data-theme="dark"] .school-image.media-loading {
+  filter: none;
+  mask-image: none;
+}
+
+.map-frame.media-loading iframe {
+  visibility: hidden;
+}
+
+@keyframes media-shimmer {
+  0% { background-position: 100% 0; }
+  85%, 100% { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-loading,
+  .gallery .media-loading {
+    animation: none;
+  }
+}
+
 /* ----------📩 CONTACTS ---------- */
 .icon {
   width: 22px;
@@ -618,6 +795,14 @@ section h2 {
   margin-right: 6px;
   color: #0ea5e9;
   flex-shrink: 0;
+}
+
+[data-theme="light"] .contact-symbol-blue {
+  filter: brightness(1.3) saturate(1.45);
+}
+
+[data-theme="dark"] .contact-symbol {
+  filter: brightness(1.65) saturate(0.9);
 }
 
 .contact-section {
