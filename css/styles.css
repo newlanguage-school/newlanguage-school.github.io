@@ -176,16 +176,43 @@ header {
   text-align: center;
 }
 
-/* ---------- Title---------- */
+#home {
+  --hero-wash: radial-gradient(ellipse 66% 100% at 50% 74%,
+    rgba(242, 248, 255, 0.92) 0%, rgba(242, 248, 255, 0.8) 29%, rgba(242, 248, 255, 0.12) 76%);
+  --hero-subtitle: #29435b;
+  position: relative;
+  isolation: isolate;
+}
+
+#home::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--hero-wash), url("../img/samui-coast-hero.jpg") 50% 54% / cover no-repeat;
+  mask-image: linear-gradient(#000 0%, #000 66%, transparent 100%);
+}
+
+[data-theme="dark"] #home {
+  --hero-wash: linear-gradient(180deg, rgba(10, 23, 35, 0.32), rgba(8, 18, 29, 0.84));
+  --hero-subtitle: #d2dfed;
+}
+
 header h1 {
   font-size: 40px;
   margin-bottom: 10px;
 }
 
 header p {
-  color: var(--muted);
+  color: var(--hero-subtitle, var(--muted));
   max-width: 600px;
   margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  #home::before {
+    background-position: center, 78% 50%;
+  }
 }
 
 :root {
@@ -805,6 +832,32 @@ section h2 {
   filter: brightness(1.65) saturate(0.9);
 }
 
+.contact-sunset {
+  position: relative;
+  isolation: isolate;
+}
+
+.contact-sunset-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+  opacity: 0.68;
+  mask-image: linear-gradient(transparent, #000 42%);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .contact-sunset-image {
+  opacity: 0.44;
+}
+
+.contact-sunset footer {
+  color: var(--text-color);
+}
+
 .contact-section {
   padding: 80px 20px;
   text-align: center;
@@ -870,7 +923,7 @@ section h2 {
 }
 
 .contact-item a {
-  color: var(--muted);
+  color: var(--contact-text);
   text-decoration: none;
   transition: color 0.2s ease;
 }
