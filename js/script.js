@@ -5,7 +5,7 @@ const t = {
     navHistory:"History",
     navGallery:"Gallery",
     navLocation:"Location",
-    navContact:"Contact",
+    navContact:"Contacts",
     title:"New Language School",
     subtitle:"Learn Thai, English & Chinese in Koh Samui",
     storyTitle:"Our History",
