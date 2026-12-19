@@ -24,7 +24,7 @@ const t = {
     galleryTitle:"Gallery",
     galleryDesc:"Our school & students.",
     locationTitle:"Location",
-    locationDesc:"Visit us in Koh Samui",
+    locationDesc:"Visit us in Koh Samui.",
     contactTitle:"Contact Us",
     footer:"© 2026 New Language School"
   },
